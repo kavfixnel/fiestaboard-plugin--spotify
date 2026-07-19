@@ -1,0 +1,215 @@
+{
+  "id": "spotify",
+  "name": "Spotify Now Playing",
+  "version": "1.0.0",
+  "description": "Display the track currently playing on your Spotify account, straight from the Spotify Web API.",
+  "author": "kavfixnel",
+  "icon": "music",
+  "category": "entertainment",
+  "repository": "https://github.com/kavfixnel/fiestaboard-plugin--spotify",
+  "documentation": "README.md",
+  "min_refresh_seconds": 10,
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "client_id": {
+        "type": "string",
+        "title": "Spotify Client ID",
+        "description": "Client ID of your Spotify app (developer.spotify.com/dashboard)"
+      },
+      "client_secret": {
+        "type": "string",
+        "title": "Spotify Client Secret",
+        "description": "Client secret of your Spotify app",
+        "ui:widget": "password"
+      },
+      "refresh_token": {
+        "type": "string",
+        "title": "Refresh Token",
+        "description": "OAuth refresh token — generate one with scripts/get_refresh_token.py (see docs/SETUP.md)",
+        "ui:widget": "password"
+      },
+      "refresh_seconds": {
+        "type": "integer",
+        "title": "Refresh Interval (seconds)",
+        "description": "How often to check for now playing updates. Lower values = more real-time but more API calls.",
+        "default": 30,
+        "minimum": 10
+      },
+      "show_album": {
+        "type": "boolean",
+        "title": "Show Album Name",
+        "description": "Include album name in the formatted output",
+        "default": false
+      },
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": false
+      }
+    },
+    "required": [
+      "client_id",
+      "client_secret",
+      "refresh_token"
+    ]
+  },
+  "env_vars": [
+    {
+      "name": "SPOTIFY_CLIENT_ID",
+      "required": false,
+      "description": "Spotify app client ID (can also be set in UI)"
+    },
+    {
+      "name": "SPOTIFY_CLIENT_SECRET",
+      "required": false,
+      "description": "Spotify app client secret (can also be set in UI)"
+    },
+    {
+      "name": "SPOTIFY_REFRESH_TOKEN",
+      "required": false,
+      "description": "Spotify OAuth refresh token (can also be set in UI)"
+    }
+  ],
+  "variables": {
+    "groups": {
+      "track": {
+        "label": "Track Info"
+      },
+      "playback": {
+        "label": "Playback"
+      }
+    },
+    "simple": {
+      "title": {
+        "description": "Title of the current track or podcast episode",
+        "type": "string",
+        "max_length": 22,
+        "group": "track",
+        "example": "Bohemian Rhapsody"
+      },
+      "artist": {
+        "description": "Artist name(s), comma separated (show name for podcasts)",
+        "type": "string",
+        "max_length": 22,
+        "group": "track",
+        "example": "Queen"
+      },
+      "album": {
+        "description": "Album name (publisher for podcasts)",
+        "type": "string",
+        "max_length": 22,
+        "group": "track",
+        "example": "A Night at the Opera"
+      },
+      "is_playing": {
+        "description": "Whether a track is currently playing (true/false)",
+        "type": "boolean",
+        "group": "playback",
+        "example": "true"
+      },
+      "status": {
+        "description": "Playback status text (NOW PLAYING / PAUSED / NOT PLAYING)",
+        "type": "string",
+        "max_length": 22,
+        "group": "playback",
+        "example": "NOW PLAYING"
+      },
+      "progress": {
+        "description": "Playback position within the track (m:ss)",
+        "type": "string",
+        "max_length": 6,
+        "group": "playback",
+        "example": "1:23"
+      },
+      "duration": {
+        "description": "Total track length (m:ss)",
+        "type": "string",
+        "max_length": 6,
+        "group": "playback",
+        "example": "3:45"
+      },
+      "formatted": {
+        "description": "Pre-formatted now playing display string",
+        "type": "string",
+        "max_length": 22,
+        "group": "playback",
+        "example": "Bohemian Rhapsody by Queen"
+      },
+      "artwork_url": {
+        "description": "URL to the album artwork image",
+        "type": "string",
+        "group": "playback",
+        "example": "https://i.scdn.co/image/..."
+      },
+      "track_url": {
+        "description": "Link to the track on open.spotify.com",
+        "type": "string",
+        "group": "playback",
+        "example": "https://open.spotify.com/track/..."
+      }
+    }
+  },
+  "fiestaboard_version": ">=2.10.0",
+  "demo": {
+    "flagship": {
+      "name": "Spotify Now Playing Demo",
+      "template": [
+        "{{spotify.status}}",
+        "{{spotify.title}}",
+        "{{spotify.artist}}",
+        "{{spotify.album}}",
+        "{{spotify.progress}} / {{spotify.duration}}",
+        ""
+      ],
+      "line_metadata": [
+        {
+          "alignment": "center",
+          "wrap": false
+        },
+        {
+          "alignment": "center",
+          "wrap": true
+        },
+        {
+          "alignment": "center",
+          "wrap": true
+        },
+        {
+          "alignment": "center",
+          "wrap": true
+        },
+        {
+          "alignment": "center",
+          "wrap": false
+        },
+        {
+          "alignment": "center",
+          "wrap": false
+        }
+      ]
+    },
+    "note": {
+      "name": "Spotify (Note)",
+      "template": [
+        "{{spotify.title}}",
+        "{{spotify.artist}}",
+        "{{spotify.status}}"
+      ],
+      "line_metadata": [
+        {
+          "alignment": "left",
+          "wrap": true
+        },
+        {
+          "alignment": "left",
+          "wrap": false
+        },
+        {
+          "alignment": "left",
+          "wrap": false
+        }
+      ]
+    }
+  }
+}
